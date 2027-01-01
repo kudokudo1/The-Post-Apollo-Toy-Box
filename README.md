@@ -40,6 +40,7 @@ Locally preserved:
 
 - `pipes.sh`
 - Hollywood launcher
+- `toybox-animation` (locally pinned CLI Kit renderer)
 
 Externally installed:
 
@@ -57,7 +58,9 @@ Fedora-managed applications are recorded by exact package version rather
 than copying system binaries into Git.
 
 Clean upstream source checkouts are recorded by repository and commit rather
-than vendoring an entire third-party Git repository.
+than vendoring an entire third-party Git repository. A small explicitly
+reviewed renderer excerpt may be retained locally with its separate license
+and exact source receipt, as with CLI Kit below.
 
 ## Current live locations
 
@@ -80,3 +83,44 @@ Preserve first, clean later.
 Future Toybox entries may include additional terminal art, animations,
 screensavers, novelty commands, visual experiments, and small interactive
 toys.
+
+## CLI Kit // local terminal animations
+
+Toy Box now carries a deliberately bounded [CLI Kit](https://github.com/benjilx/cli-kit)
+renderer by **Ben Gordon (Benji)**. The original MIT-covered source excerpt
+and notice are kept in [lib/vendor/cli_kit](lib/vendor/cli_kit/PROVENANCE.md),
+pinned to commit `83e2afdfcef84feacfdcffc7ce8b6fbb4daf3f3a`. This is not
+a vendored whole upstream command suite.
+
+Run from the Toy Box checkout; Python 3.8+ standard library only on Linux,
+no npm, package installation, repeated download, or shell configuration:
+
+```sh
+./bin/toybox-animation list
+./bin/toybox-animation preview searching --seconds 3
+./bin/toybox-animation preview hearts --seconds 3
+./bin/toybox-animation preview sleigh --seconds 3
+./bin/toybox-animation frame water --done 3 --total 10
+printf '1\n3\n5\n' | ./bin/toybox-animation progress hearts 5
+./bin/toybox-animation run runningTests -- python3 -B tests/test_toybox_animation.py
+```
+
+- **34 spinners**, **52 single-line progress styles**, and **10 two-line
+  braille toys**: 96 real imported renderer styles. List names with `list`.
+- `preview` is a deliberate timed demonstration, not a claim about an actual job.
+  `progress` consumes actual completed counts; incomplete input does not imply success.
+- `run` executes only the explicit argv following `--`, without a shell.
+  It targets noninteractive batch commands, preserves the command exit status,
+  relays child output, and retires the animated overlay when output begins so
+  logs are not erased. Interactive programs/PTY-dependent prompts should run
+  directly. No secret, network, destructive or interactive upstream command
+  wrappers are exposed. Caller-selected commands retain their normal effects.
+- The same executable works in terminal shells, Kitty or Zellij panes. Plain
+  pipes and `TERM=dumb` use non-animated text; no ANSI output into redirected
+  data. `NO_COLOR` disables ANSI colors. Live status fits the current terminal
+  width; the two-line demonstration uses the terminal's alternate screen and
+  restores it when finished or interrupted.
+
+The [operation notes](OPERATE/cli-kit.md) show the Python API, exact lifecycle,
+limitations and off-device test command. Additional upstream styles are not
+silently installed or claimed by this initial import.
