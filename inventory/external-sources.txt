@@ -13,3 +13,22 @@ Launcher:
 ~/.local/bin/hollywood
 
 The upstream checkout was clean at the initial Toybox baseline.
+
+CLI Kit (Ben Gordon / Benji)
+
+Upstream:
+https://github.com/benjilx/cli-kit.git
+
+Pinned commit:
+83e2afdfcef84feacfdcffc7ce8b6fbb4daf3f3a
+
+Vendored scope:
+cli_kit.py lines 32–779 (pure rendering excerpt only)
+lib/vendor/cli_kit/frames.py
+lib/vendor/cli_kit/LICENSE and PROVENANCE.md
+
+License:
+MIT, Copyright (c) 2026 Ben Gordon
+
+Local entry:
+bin/toybox-animation (Toy Box-owned Python adapter; no network or installation)

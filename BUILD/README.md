@@ -19,6 +19,7 @@ This room provides the semantic **BUILD** view while preserving the Toybox's int
 - `bin/`
 - locally owned scripts and wrappers
 - `inventory/`
+- `lib/toybox_animation.py` and the separately licensed, pinned [CLI Kit renderers](../lib/vendor/cli_kit/PROVENANCE.md)
 
 ## 🧭 MAP // WHERE TO GO NEXT
 

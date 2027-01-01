@@ -1,0 +1,27 @@
+name: Toy Box local animation native PTY
+on:
+  pull_request:
+    paths:
+      - 'bin/toybox-animation'
+      - 'lib/**'
+      - 'tests/test_toybox_animation.py'
+      - '.github/workflows/toybox-animation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'bin/toybox-animation'
+      - 'lib/**'
+      - 'tests/test_toybox_animation.py'
+      - '.github/workflows/toybox-animation.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B tests/test_toybox_animation.py

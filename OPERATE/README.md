@@ -18,6 +18,7 @@ This room provides the semantic **OPERATE** view while preserving the Toybox's i
 
 - launch / usage locations
 - package / checkout references
+- [CLI Kit local terminal animation usage and API](./cli-kit.md)
 
 ## 🧭 MAP // WHERE TO GO NEXT
 
